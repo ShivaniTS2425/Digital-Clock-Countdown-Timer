@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elegant Digital Clock & Countdown</title>
+<style>
+  body {
+    background: #121212;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  #clock, #countdown {
+    background: #1f1f1f;
+    padding: 20px 50px;
+    border-radius: 10px;
+    margin: 15px;
+    font-size: 3em;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+  }
+  h1 {
+    margin-bottom: 10px;
+    font-weight: normal;
+    color: #58d68d;
+  }
+  h2 {
+    margin-top: 50px;
+    font-weight: normal;
+    color: #f39c12;
+  }
+</style>
+</head>
+<body>
+
+<h1>Current Time</h1>
+<div id="clock">--:--:--</div>
+
+<h2>Countdown to New Year</h2>
+<div id="countdown">Loading...</div>
+
+<script>
+  function formatTime(num) {
+    return (num < 10 ? '0' : '') + num;
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const h = formatTime(now.getHours());
+    const m = formatTime(now.getMinutes());
+    const s = formatTime(now.getSeconds());
+    document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    const newYear = new Date(year + 1, 0, 1, 0, 0, 0);
+    const diffMs = newYear - now;
+
+    if (diffMs <= 0) {
+      document.getElementById('countdown').textContent = "🎉 Happy New Year! 🎉";
+      return;
+    }
+
+    const diffSec = Math.floor(diffMs / 1000);
+    const days = Math.floor(diffSec / (3600 * 24));
+    const hours = Math.floor((diffSec % (3600 * 24)) / 3600);
+    const minutes = Math.floor((diffSec % 3600) / 60);
+    const seconds = diffSec % 60;
+
+    document.getElementById('countdown').textContent = 
+      `${days}d ${formatTime(hours)}h ${formatTime(minutes)}m ${formatTime(seconds)}s`;
+  }
+
+  function tick() {
+    updateClock();
+    updateCountdown();
+    requestAnimationFrame(tick);
+  }
+
+  tick();
+</script>
+
+</body>
+</html>
